@@ -2,9 +2,10 @@
 #include <utility>
 #include <vector>
 #include <iostream>
+#include <deque>
 
 // INSERT(heap, value):
-void insertMinHeap(std::vector<std::string>& heap, std::string value, std::unordered_map<std::string, int>& mergeRule)
+void insertMinHeap(std::deque<std::string>& heap, std::string value, std::unordered_map<std::string, int>& mergeRule)
 {
     // append value to heap
     int i = heap.size();
@@ -22,7 +23,7 @@ void insertMinHeap(std::vector<std::string>& heap, std::string value, std::unord
 
 
 void siftDown(
-    std::vector<std::string>& heap,
+    std::deque<std::string>& heap,
     int i,
     std::unordered_map<std::string, int>& mergeRule
 ) {
@@ -50,7 +51,7 @@ void siftDown(
     }
 }
 
-void buildMinHeap (std::vector<std::string>& heap, std::unordered_map<std::string, int>& mergeRule) {
+void buildMinHeap (std::deque<std::string>& heap, std::unordered_map<std::string, int>& mergeRule) {
     int i = (heap.size() / 2) - 1;
     while (i >= 0) {
         siftDown(heap, i, mergeRule);
