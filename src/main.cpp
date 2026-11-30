@@ -3,8 +3,8 @@
 #include <string>
 #include <vector>
 #include <cstdint>
-#include <cuda_runtime.h>
-#include <cublas_v2.h>
+// #include <cuda_runtime.h>
+// #include <cublas_v2.h>
 #include "json.hpp"
 
 #include <fcntl.h>

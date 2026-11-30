@@ -2,7 +2,8 @@
 cmake_minimum_required(VERSION 3.18)
 
 # Enable both CXX (C++) and CUDA languages
-project(llm_engine LANGUAGES CXX CUDA)
+# project(llm_engine LANGUAGES CXX CUDA)
+project(llm_engine LANGUAGES CXX)
 
 # Enforce C++ 23 standard
 set(CMAKE_CXX_STANDARD 23)
