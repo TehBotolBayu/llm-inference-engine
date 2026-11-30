@@ -41,7 +41,7 @@ PromptCharNode *mergePrompt(std::string mergeFile, std::string prompt)
     return buildMergedText(prompt, mergeMapData);
 }
 
-void readSafeTensor(std::string filePath, std::vector<int> tokenIDs)
+void readSafeTensor(std::string filePath)
 {
     // safetensor read
     int fd = open(filePath.c_str(), O_RDONLY);
@@ -175,23 +175,20 @@ std::vector<int> readVocab(std::string vocabFile, PromptCharNode *mergedPrompt)
 void starterFileReader(const std::string &dir, const std::string &prompt)
 {
     // 1. Open file in binary mode
-    std::string filePath = dir + "/model.safetensors";
-    std::string mergeFile = dir + "/merges.txt";
-    std::string vocabFile = dir + "/vocab.json";
-
+    std::string filePath = dir; 
     // make the merge
-    PromptCharNode *mergedPrompt = mergePrompt(mergeFile, prompt);
-    // make token id array
-    std::vector<int> tokenIDs = readVocab(vocabFile, mergedPrompt);
+    // PromptCharNode *mergedPrompt = mergePrompt(mergeFile, prompt);
+    // // make token id array
+    // std::vector<int> tokenIDs = readVocab(vocabFile, mergedPrompt);
 
-    for (int i : tokenIDs)
-    {
-        std::cout << i << ", ";
-    }
-    std::cout << '\n';
+    // for (int i : tokenIDs)
+    // {
+    //     std::cout << i << ", ";
+    // }
+    // std::cout << '\n';
 
     // pass the token to the model
-    readSafeTensor(filePath, tokenIDs);
+    readSafeTensor(filePath);
 
     return;
 }
