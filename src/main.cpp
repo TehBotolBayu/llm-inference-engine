@@ -23,6 +23,10 @@
 #include <unordered_map>
 
 #include "../include/utils/stringUtils.hpp"
+#include "../include/model/facebookOPT/layers.hpp"
+#include "../include/model/tensor/tensorView.hpp"
+
+#include "../test/math.hpp"
 
 // using namespace std;
 using json = nlohmann::json;
@@ -81,42 +85,26 @@ void readSafeTensor(std::string filePath, std::vector<int> tokenIDs)
         std::string_view jsonBuffer(startByte, headerSize);
 
         // 4. Parse the extracted JSON string
-        json jsonPunyaAldi = json::parse(jsonBuffer);
+        json headerJson = json::parse(jsonBuffer);
 
         // Print header key summary as verification
         std::cout << "Berhasil parse safetensors header! Keys found:\n";
         int i = 0;
-        for (auto &[key, value] : jsonPunyaAldi.items())
+
+        for (auto &[key, value] : headerJson.items())
         {
+            if (key == "__metadata__")
+                continue;
             std::cout << i << ". - key: " << key
-                      << "; value: " << value
+                      << "; offset: " << value["data_offsets"] << "; shape:" << value["shape"] << "; "
                       << "\n";
+
             i++;
+
+            // dkfslkdjf
+            int start = value["data_offsets"][0];
+            int end = value["data_offsets"][1];
         }
-
-        // embedding layer test
-        // std::string prompt = "How are you";
-
-        int token = 123;
-
-        const char *dataStart = fileMap + sizeof(uint64_t) + headerSize;
-
-        
-        // just to make the fp16 human readable value (using compiler lib)
-        // const _Float16 *fembedding = reinterpret_cast<const _Float16 *>(dataStart + 3148800 + 123 * 768 * 2);
-        // std::cout << "using float\n" << std::endl;
-        // for (int i = 0; i < 768; ++i)
-        // {
-        //     float value = static_cast<float>(fembedding[i]);
-        //     std::cout << value << ' ';
-        // }
-        // std::cout << std::endl;
-        
-        // const uint16_t *embedding = reinterpret_cast<const uint16_t *>(dataStart + 3148800 + 123 * 768 * 2);
-        // 1. TODO : add the token + positional embedding
-
-        // munmap(fileMap, stf.st_size);
-        // close(fd);
     }
     catch (const json::parse_error &e)
     {
@@ -204,17 +192,29 @@ void starterFileReader(const std::string &dir, const std::string &prompt)
 
     // pass the token to the model
     readSafeTensor(filePath, tokenIDs);
-    
+
     return;
 }
 
 int main(int argc, char *argv[])
 {
-    std::string filePath = "/mnt/c/Users/bayuu/project/llm/facebook-opt-125m";
-    std::string prompt = "";
+    // Test here
+    // testAllMatOps();
+    // testMatmul();
+    // testMatmulTranspose();
+    // testMatadd();
+
+    // Run here
+    std::string filePath = "";
+    // "/mnt/c/Users/bayuu/project/llm/facebook-opt-125m";
+    std::string prompt = "hello world";
     if (argc >= 2)
     {
         prompt = argv[1];
+    }
+    if (argc >= 3)
+    {
+        filePath = argv[2];
     }
 
     try
